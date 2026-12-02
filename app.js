@@ -5,6 +5,7 @@
  const safeUrl=v=>{try{const u=new URL(v);return u.protocol==='https:'?u.href:null;}catch{return null;}};
  const campaign=safeUrl(config.kickstarterUrl)||safeUrl(config.updatesUrl),contact=document.getElementById('contact-dialog'),preorder=document.getElementById('preorder-dialog')||contact;let opener;
  const movies=[...document.querySelectorAll('.cinematic')],visible=new Set();let motionPaused=reduced;
+ document.querySelectorAll('.cinematic, .sensor-film video, .chip-film video').forEach(video=>{video.playbackRate=.75;});
  const syncMotion=()=>{document.body.classList.toggle('motion-paused',motionPaused);movies.forEach(v=>{if(!motionPaused&&!document.hidden&&!document.querySelector('dialog[open]')&&visible.has(v)){v.play().catch(()=>{});}else v.pause();});};
  const openDialog=(d,b)=>{if(!d)return;opener=b;d.showModal();document.body.classList.add('modal-open');syncMotion();};
  document.querySelectorAll('[data-campaign]').forEach(a=>{if(campaign){a.href=campaign;a.target='_blank';a.rel='noopener';a.textContent='PRE-ORDER NOW';}else a.addEventListener('click',e=>{e.preventDefault();openDialog(preorder,a);});});
