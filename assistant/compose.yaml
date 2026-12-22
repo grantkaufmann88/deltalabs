@@ -1,0 +1,19 @@
+services:
+  assistants:
+    build: .
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+    ports:
+      - "127.0.0.1:4874:4874"
+    volumes:
+      - assistants-data:/data
+    restart: unless-stopped
+    stop_grace_period: 180s
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4874/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  assistants-data:
